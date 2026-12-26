@@ -1,12 +1,17 @@
 # Chia-Kai Kuo Academic Website
 
-Static academic website built from the supplied CV, INSPIRE profile, ORCID profile, and reference-site structure.
+Static academic website for Chia-Kai Kuo. Open `index.html` to preview it locally. No build step is required.
 
 ## Files
 
-- `index.html`: page content and sections
+- `index.html`: profile, recent highlights and research links
+- `research.html`: research topics, selected work and related resources
+- `publications.html`: complete publication list
+- `talks.html`: recordings and chronological talk list
+- `cv.html`: academic CV and PDF download
 - `styles.css`: responsive site design
-- `script.js`: mobile navigation, active links, publication search, topic/year filters, copy actions and footer year
+- `script.js`: mobile navigation, legacy homepage links and footer year
+- `papers.js`: publication search, topic/year filters and copy actions on Publications and Research
 - `assets/chia-kai-kuo-cv.pdf`: downloadable CV
 - `assets/chia-kai-kuo-cv.tex`: LaTeX source for the previous CV design
 - `assets/citations/`: downloadable BibTeX records from INSPIRE
@@ -15,19 +20,19 @@ Static academic website built from the supplied CV, INSPIRE profile, ORCID profi
 
 ## Design and maintenance
 
-The site uses a responsive, light academic layout with system fonts and no build step or external runtime dependencies. Navigation, publications, and BibTeX downloads work without JavaScript. BibTeX copying uses the hosted citation files over HTTP(S); a preview opened directly from disk retains the download links.
+Navigation, publications and BibTeX downloads work without JavaScript. BibTeX copying uses hosted citation files over HTTP(S); a preview opened directly from disk retains the download links.
 
-The public site is https://chiakaikuo.github.io/ and deploys from the `main` branch. When updating CSS, JavaScript, the portrait, or the CV, update the corresponding version query in `index.html` to avoid stale browser caches.
+The public site is https://chiakaikuo.github.io/ and deploys from the `main` branch. Update asset version queries wherever a changed file is referenced. Keep navigation, the active page (`aria-current="page"`), contact details and profile URLs consistent across all five pages. [Google Scholar](https://scholar.google.com/citations?user=U-gLBQcAAAAJ&hl=en), INSPIRE and ORCID appear in the homepage profile and all footers; Publications also links to Scholar and INSPIRE.
 
-Selected work and recent highlights are curated separately from the complete publication list. Selected work uses full-width rows: topic and journal on the left, with the formal title, a result summary, and resources on the right. Link related talks where available. Only link slides or recordings that are publicly available; an event record is not a slide deck.
+Keep existing section and article IDs stable. For example, `script.js` redirects a legacy link such as `/#paper-abjm` to `publications.html#paper-abjm`. Use direct page links for new references. Recent highlights on Home and selected papers under their Research topics are curated separately from the full list. Only link slides or recordings that are publicly available; an event record is not a slide deck.
 
 ## Updating publications
 
-- Add a list item to `#publication-list` in `index.html`. Use a permanent, unique `id="paper-..."` for sharing. Keep it unchanged when the paper is published.
+- Add a list item to `#publication-list` in `publications.html`. Use a permanent, unique `id="paper-..."` for sharing. Keep it unchanged when the paper is published.
 - Add full names in `data-authors`, space-separated `data-topics` (amplitudes, geometry, correlators, cosmology) and optional `data-keywords`. Years, paper count, arXiv IDs and DOI search terms come from the rendered entries.
 - Order by descending display year, preprints first within a year, then journal articles by publication date. Highlight Chia-Kai's name and include arXiv, PDF, DOI when available, and a local BibTeX download. See `assets/citations/README.md` for citation sources. Keep Selected work resources in sync.
 
-Canonical and Open Graph metadata use the public site URL and existing portrait. Update the image dimensions and alternative text if replacing that portrait. Publication links have 44px minimum touch targets; long titles wrap and selected-work rows stack at 800px. Links to individual publications clear filters only when those filters hide the target paper.
+Each page has its own canonical URL and Open Graph metadata. Update the image dimensions and alternative text if replacing the portrait. Links to individual publications clear filters only when those filters hide the target paper.
 
 ## Content verification
 
@@ -43,7 +48,7 @@ Research descriptions are grounded in the papers linked within each topic. The o
 
 ## Updating the CV
 
-Replace `assets/chia-kai-kuo-cv.pdf` with the current CV approved for the public site. Keep the visible CV update date and both PDF version queries in `index.html` synchronized. The older LaTeX source is retained for reference and does not generate the current PDF.
+Replace `assets/chia-kai-kuo-cv.pdf` with the current CV approved for the public site. Keep the visible PDF update date in `cv.html` and the PDF version queries in both `index.html` and `cv.html` synchronized. The older LaTeX source is retained for reference and does not generate the current PDF.
 
 ## Portrait
 
