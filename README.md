@@ -13,6 +13,7 @@ Static academic website for Chia-Kai Kuo. Open `index.html` to preview it locall
 - `script.js`: mobile navigation, legacy homepage links and footer year
 - `papers.js`: publication search, topic/year filters and copy actions on Publications and Research
 - `assets/chia-kai-kuo-cv.pdf`: downloadable CV
+- `assets/slides/`: speaker-provided talk slides
 - `assets/chia-kai-kuo-cv.tex`: LaTeX source for the previous CV design
 - `assets/citations/`: downloadable BibTeX records from INSPIRE
 - `assets/chia-kai-kuo-portrait.jpg`: portrait image
@@ -39,7 +40,8 @@ Each page has its own canonical URL and Open Graph metadata. Update the image di
 - Publications and coauthors: [INSPIRE record](https://inspirehep.net/authors/1945409), individual arXiv records and publisher DOIs linked in the page. The December 2026 update adds [arXiv:2612.31480](https://arxiv.org/abs/2612.31480) and [arXiv:2612.07959](https://arxiv.org/abs/2612.07959) as preprints and records the publication of [Beyond discontinuities](https://doi.org/10.1007/JHEP12(2026)074) in JHEP 12 (2026) 074. The five-point PRD paper uses article number 105022. The ABJM Amplituhedron entry includes its 2024 erratum.
 - Institutional email: [MPP theory group directory](https://wwwth.mpp.mpg.de/).
 - Talk titles, dates, venues and materials: official CERN Indico, Indico Global, MPI MiS, INFN and NTU-Kyoto event pages linked in the Talks section, with the author's corrections taking precedence. Chia-Kai confirmed that the ICHEP 2024 presentation concerned "BDS ansatz in ABJM via scaffolding triangulations." That entry links to both the conference homepage and the related paper, not the mismatched Indico contribution. Only the month is shown because the exact day is not confirmed for the corrected entry. The September 2026 Pollica talk comes from the official INFN timetable.
-- The downloadable CV is the two-page PDF provided by Chia-Kai on 15 November 2026. The website publication list is updated independently when new papers appear.
+- The downloadable CV is the two-page PDF dated 23 December 2026. The website publication list is updated independently when new papers appear.
+- The CV lists the Brown University online seminar. Its [slides](assets/slides/chambers-in-loop-geometry-brown-2026.pdf) confirm the title, "Chambers in Loop Geometry," and date, 30 November 2026.
 - The [Harvard CMSA program](https://cmsa.fas.harvard.edu/media/Program_V3_Amplituhedra.pdf#page=4) and [recording](https://www.youtube.com/watch?v=YMMnPhgzQog) identify the May 2024 talk. The [NTU-Kyoto program](https://sites.google.com/view/ntu-kyoto2022/home) lists Chia-Kai as an invited speaker. Do not infer the invitation status of other talks.
 - The [doctoral thesis](https://inspirehep.net/literature/2785577) links to INSPIRE. The supplied CV identifies the 2023 NCTS award with the 2022 dimensional reduction paper; the NTU-CTP award is listed separately.
 - Research now starts with a short general introduction and organizes four directions around research questions. Selected-work summaries retain their verified scope. The five-point paper links to its public `result.m` ancillary file on arXiv, pinned to version 2. Existing public Berlin slides and CERN slides/video are also accessible from the corresponding selected work. The Pollica program currently lists no slides for this talk.
