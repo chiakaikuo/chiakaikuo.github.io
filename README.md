@@ -6,7 +6,7 @@ Static academic website built from the supplied CV, INSPIRE profile, ORCID profi
 
 - `index.html`: page content and sections
 - `styles.css`: responsive site design
-- `script.js`: mobile navigation, active links, publication search and year filters, footer year
+- `script.js`: mobile navigation, active links, publication search, topic/year filters, copy actions and footer year
 - `assets/chia-kai-kuo-cv.pdf`: downloadable CV
 - `assets/chia-kai-kuo-cv.tex`: LaTeX source for the previous CV design
 - `assets/citations/`: downloadable BibTeX records from INSPIRE
@@ -15,13 +15,19 @@ Static academic website built from the supplied CV, INSPIRE profile, ORCID profi
 
 ## Design and maintenance
 
-The site uses a responsive, light academic layout with system fonts and no build step or external runtime dependencies. Publication content lives in `index.html`; search and year options are derived from that list automatically. All papers remain readable without JavaScript.
+The site uses a responsive, light academic layout with system fonts and no build step or external runtime dependencies. Navigation, publications, and BibTeX downloads work without JavaScript. BibTeX copying uses the hosted citation files over HTTP(S); a preview opened directly from disk retains the download links.
 
 The public site is https://chiakaikuo.github.io/ and deploys from the `main` branch. When updating CSS, JavaScript, the portrait, or the CV, update the corresponding version query in `index.html` to avoid stale browser caches.
 
-Selected work and recent updates are curated separately from the complete publication list. Selected work uses full-width rows: a short thematic heading on the left, with the unchanged formal title, a result summary, and resources on the right. Each selected paper links to its related talk; the Talks section links back to related papers. The full list is ordered by descending display year, with preprints and accepted articles awaiting publication first within a year, followed by journal articles ordered by publication date. Highlight Chia-Kai's name in each author list and include arXiv, PDF, DOI when available, and a local BibTeX download. See `assets/citations/README.md` for citation sources. Only link slides or recordings that are publicly available; an event record is not a slide deck.
+Selected work and recent highlights are curated separately from the complete publication list. Selected work uses full-width rows: topic and journal on the left, with the formal title, a result summary, and resources on the right. Link related talks where available. Only link slides or recordings that are publicly available; an event record is not a slide deck.
 
-Canonical and Open Graph metadata use the public site URL and existing portrait. Update the image dimensions and alternative text if replacing that portrait. Publication links have 44px minimum touch targets; long titles wrap and selected-work rows stack below 800px. Research links to individual publications clear filters only when those filters hide the target paper.
+## Updating publications
+
+- Add a list item to `#publication-list` in `index.html`. Use a permanent, unique `id="paper-..."` for sharing. Keep it unchanged when the paper is published.
+- Add full names in `data-authors`, space-separated `data-topics` (amplitudes, geometry, correlators, cosmology) and optional `data-keywords`. Years, paper count, arXiv IDs and DOI search terms come from the rendered entries.
+- Order by descending display year, preprints first within a year, then journal articles by publication date. Highlight Chia-Kai's name and include arXiv, PDF, DOI when available, and a local BibTeX download. See `assets/citations/README.md` for citation sources. Keep Selected work resources in sync.
+
+Canonical and Open Graph metadata use the public site URL and existing portrait. Update the image dimensions and alternative text if replacing that portrait. Publication links have 44px minimum touch targets; long titles wrap and selected-work rows stack at 800px. Links to individual publications clear filters only when those filters hide the target paper.
 
 ## Content verification
 
@@ -29,6 +35,8 @@ Canonical and Open Graph metadata use the public site URL and existing portrait.
 - Institutional email: [MPP theory group directory](https://wwwth.mpp.mpg.de/).
 - Talk titles, dates, venues and materials: official CERN Indico, Indico Global, MPI MiS, INFN and NTU-Kyoto event pages linked in the Talks section, with the author's corrections taking precedence. Chia-Kai confirmed that the ICHEP 2024 presentation concerned "BDS ansatz in ABJM via scaffolding triangulations." That entry links to both the conference homepage and the related paper, not the mismatched Indico contribution. Only the month is shown because the exact day is not confirmed for the corrected entry. The September 2026 Pollica talk comes from the official INFN timetable.
 - The downloadable CV is the two-page PDF provided by Chia-Kai on 15 November 2026. The website publication list is updated independently when new papers appear.
+- The [Harvard CMSA program](https://cmsa.fas.harvard.edu/media/Program_V3_Amplituhedra.pdf#page=4) and [recording](https://www.youtube.com/watch?v=YMMnPhgzQog) identify the May 2024 talk. The [NTU-Kyoto program](https://sites.google.com/view/ntu-kyoto2022/home) lists Chia-Kai as an invited speaker. Do not infer the invitation status of other talks.
+- The [doctoral thesis](https://inspirehep.net/literature/2785577) links to INSPIRE. The supplied CV identifies the 2023 NCTS award with the 2022 dimensional reduction paper; the NTU-CTP award is listed separately.
 - Research now starts with a short general introduction and organizes four directions around research questions. Selected-work summaries retain their verified scope. The five-point paper links to its public `result.m` ancillary file on arXiv, pinned to version 2. Existing public Berlin slides and CERN slides/video are also accessible from the corresponding selected work. The Pollica program currently lists no slides for this talk.
 
 Research descriptions are grounded in the papers linked within each topic. The overview uses first-person singular for research interests; selected-paper summaries use "we" for collaborative results. Keep the distinction between loop integrands and integrated amplitudes, and avoid presenting conjectured all-order constructions as fully established results. Formal publication titles are not copyedited.
