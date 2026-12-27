@@ -162,7 +162,7 @@ if (tools) initPublicationList(tools);
 // Local file previews cannot fetch adjacent files. Keep the original BibTeX download in all modes.
 if (location.protocol !== "file:") {
   document.querySelectorAll('.pub-links a[download]').forEach((link) => {
-    const title = link.closest("article, li").querySelector("h2, h3").textContent;
+    const title = link.closest("article, li").querySelector("h2, .selected-title").textContent;
     const actions = document.createElement("span");
     actions.className = "citation-actions";
     link.replaceWith(actions);
