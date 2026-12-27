@@ -1,10 +1,10 @@
+const header = document.querySelector("[data-header]");
+const updateHeader = () => header.classList.toggle("on-cover", window.scrollY < 12);
+updateHeader();
+window.addEventListener("scroll", updateHeader, { passive: true });
+
 // Older shared links used fragments on the home page.
 if (document.getElementById("home")) {
-  const header = document.querySelector("[data-header]");
-  const updateHeader = () => header.classList.toggle("on-cover", window.scrollY < 12);
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
   const destinations = {
     "research.html": /^(research|selected-)/,
     "publications.html": /^(publication|all-publications-title|paper-)/,
@@ -59,5 +59,5 @@ document.addEventListener("focusin", (event) => {
 
 mobileViewport.addEventListener("change", () => setMenuOpen(false));
 // Keep all navigation links visible if JavaScript never initializes.
-document.querySelector("[data-header]").classList.add("nav-ready");
+header.classList.add("nav-ready");
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
