@@ -62,6 +62,8 @@ function initPublicationList(tools) {
     correlators: "correlators correlation functions",
     cosmology: "cosmology cosmological",
   };
+  const requestedTopic = new URLSearchParams(location.search).get("topic");
+  if (Object.hasOwn(topicTerms, requestedTopic)) topic.value = requestedTopic;
 
   function normalize(value) {
     return value.normalize("NFKD").toLowerCase()
@@ -106,11 +108,22 @@ function initPublicationList(tools) {
     reset.hidden = !search.value && topic.value === "all" && year.value === "all";
   }
 
+  function applyTopic() {
+    filterPublications();
+    if (location.protocol === "file:") return;
+
+    const url = new URL(location.href);
+    if (topic.value === "all") url.searchParams.delete("topic");
+    else url.searchParams.set("topic", topic.value);
+    if (document.getElementById(url.hash.slice(1))?.hidden) url.hash = "";
+    history.replaceState(history.state, "", url);
+  }
+
   function clearFilters() {
     search.value = "";
     topic.value = "all";
     year.value = "all";
-    filterPublications();
+    applyTopic();
   }
 
   function revealLinkedPaper() {
@@ -124,7 +137,7 @@ function initPublicationList(tools) {
   window.addEventListener("hashchange", revealLinkedPaper);
   tools.addEventListener("submit", (event) => event.preventDefault());
   search.addEventListener("input", filterPublications);
-  topic.addEventListener("change", filterPublications);
+  topic.addEventListener("change", applyTopic);
   year.addEventListener("change", filterPublications);
   tools.addEventListener("reset", (event) => {
     event.preventDefault();

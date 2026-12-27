@@ -31,6 +31,7 @@ Keep existing section and article IDs stable. For example, `script.js` redirects
 
 - Add a list item to `#publication-list` in `publications.html`. Use a permanent, unique `id="paper-..."` for sharing. Keep it unchanged when the paper is published.
 - Add full names in `data-authors`, space-separated `data-topics` (amplitudes, geometry, correlators, cosmology) and optional `data-keywords`. Years, paper count, arXiv IDs and DOI search terms come from the rendered entries.
+- Keep the `amplitudes` and `geometry` filters distinct. Use `amplitudes` for explicit scattering calculations and infrared structure, and `geometry` for positive geometries, their boundaries and canonical forms. Other topics can overlap. Each Research section links to its list via `publications.html?topic=...`; `research.html#loops` still points to the scattering amplitudes section.
 - Order by descending display year, preprints first within a year, then journal articles by publication date. Highlight Chia-Kai's name and include arXiv, PDF, DOI when available, and a local BibTeX download. See `assets/citations/README.md` for citation sources. Keep Selected work resources in sync.
 
 Each page has its own canonical URL and Open Graph metadata. Update the image dimensions and alternative text if replacing the portrait. Links to individual publications clear filters only when those filters hide the target paper.
