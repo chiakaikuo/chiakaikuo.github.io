@@ -6,6 +6,7 @@ When updating a publication, refresh its export from the record's `links.bibtex`
 
 | arXiv identifier | INSPIRE record |
 | --- | --- |
+| 2612.47181 | https://inspirehep.net/literature/3249236 |
 | 2612.31480 | https://inspirehep.net/literature/3246247 |
 | 2612.07959 | https://inspirehep.net/literature/3238120 |
 | 2611.15193 | https://inspirehep.net/literature/3227766 |
